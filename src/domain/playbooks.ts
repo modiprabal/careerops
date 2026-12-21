@@ -277,7 +277,7 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
       dateFormat: 'Mon YYYY',
       density: 'compact',
       name: 'Prabal Modi',
-      headline: 'Data Scientist & Forward Deployed AI Engineer | Python, GenAI & LLM Systems',
+      headline: 'Data Scientist & Forward Deployed AI Engineer | Enterprise GenAI, Python/SQL & Client Delivery',
       location: 'Bengaluru, India',
       phone: '+91-7355765828',
       email: 'modiprabal@gmail.com',
@@ -286,7 +286,7 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
       portfolio: 'https://modiprabal.github.io',
       otherLink: '',
       summary:
-        'Data Scientist and Applied AI Engineer (IIT Roorkee, 4.5+ years across Visa, Sigmoid, and Fractal Analytics) building production LLM systems, Text-to-SQL agents, and PyTorch NLP microservices in Python and SQL, while shipping end-to-end products via spec-driven AI-assisted development.',
+        'Data Scientist and Forward Deployed AI Engineer (IIT Roorkee, 5.5+ years across Visa, Sigmoid, and Fractal Analytics) partnering directly with enterprise clients to turn ambiguous business problems into production AI workflows and commercial impact. Combines Python, SQL, statistical modeling, and LLM engineering (Text-to-SQL, RAG, automated evaluation) with rapid 0-to-1 delivery via spec-driven AI-assisted development.',
       skills: [
         {
           id: 'sk-s1',
@@ -295,20 +295,21 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
         },
         {
           id: 'sk-s2',
-          category: 'GenAI & LLM Engineering',
+          category: 'GenAI & LLM Systems',
           items:
             'AWS Bedrock, Claude, Text-to-SQL, Retrieval-Augmented Generation (RAG), LangChain, LlamaIndex, ChromaDB, Agentic Workflows, Automated Evaluation',
         },
         {
           id: 'sk-s3',
-          category: 'Machine Learning & NLP',
-          items: 'PyTorch, Transformers, NER, Whisper ASR, AI4Bharat IndicTrans, Fine-Tuning, Campaign Analytics',
+          category: 'Data Science, ML & Client Analytics',
+          items:
+            'Statistical Modeling, Credit Card Campaign Analytics, Portfolio Segmentation, Propensity Scoring, PyTorch, Transformers, NER, Whisper ASR, AI4Bharat IndicTrans, Fine-Tuning',
         },
         {
           id: 'sk-s4',
-          category: 'AI-Native Delivery & MLOps',
+          category: 'Forward-Deployed Delivery & MLOps',
           items:
-            'FastAPI, Docker, AWS, MLflow, Cloudflare Workers, Spec-Driven AI-Assisted Development',
+            'Enterprise Client Delivery, Problem Scoping, FastAPI, Docker, AWS, MLflow, Cloudflare Workers, Spec-Driven AI-Assisted Development',
         },
       ],
       experience: [
@@ -319,8 +320,9 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
           location: 'Bengaluru, India',
           dates: 'May 2025 - Present',
           bullets: [
-            'Architecting internal AI tools and agentic workflows on frontier foundation models within Visa Consulting and Analytics (VCA), accelerating analytical delivery across consulting teams.',
-            'Delivering data-driven issuer client engagements, credit card campaign analytics, and portfolio optimization strategies across financial-institution portfolios in Python and SQL.',
+            'Architected internal AI tools and agentic workflows on frontier foundation models within Visa Consulting and Analytics (VCA), standardizing and accelerating analytical delivery across consulting engagements.',
+            'Led end-to-end enterprise client delivery for financial-institution issuers (problem scoping, Python and SQL modeling, executive readouts) across credit card campaign analytics, acquisition, and spend-lift programs.',
+            'Engineered reusable portfolio segmentation, propensity scoring, and KPI benchmarking pipelines over large-scale payment datasets, converting transaction behavior into actionable client recommendations.',
           ],
         },
         {
@@ -330,9 +332,9 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
           location: 'Bengaluru, India',
           dates: 'Aug 2024 - May 2025',
           bullets: [
-            'Architected a Claude 3.7 Text-to-SQL-to-text conversational framework on AWS Bedrock handling multi-turn joins across 9 interrelated Snowflake tables.',
-            'Engineered an automated evaluation pipeline benchmarking LLM-generated SQL queries against ground truth via dynamic schema-driven test generation.',
-            'Shipped a Next.js, FastAPI, and Snowpark AI analytics dashboard integrated with Claude 3.5 on AWS Bedrock, earning a Brilliant Beginner award nomination.',
+            'Architected a Claude 3.7 Text-to-SQL-to-text conversational framework on AWS Bedrock enabling enterprise stakeholders to run self-serve multi-turn queries across 9 interrelated Snowflake tables.',
+            'Engineered an automated evaluation pipeline benchmarking LLM-generated SQL queries against ground truth via dynamic schema-driven test generation for client-grade reporting accuracy.',
+            'Shipped a client-facing Next.js, FastAPI, and Snowpark AI analytics dashboard integrated with Claude 3.5 on AWS Bedrock, earning a Brilliant Beginner award nomination.',
           ],
         },
         {
@@ -342,8 +344,8 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
           location: 'Bengaluru, India',
           dates: 'Jul 2021 - Jul 2024',
           bullets: [
-            'Engineered FastAPI LLM orchestration pipelines (LangChain, LlamaIndex, ChromaDB) for Retrieval-Augmented Generation (RAG) sales workflows and trained a PyTorch and Transformers NER model reaching 92% accuracy on Flyfish.ai.',
-            'Deployed PyTorch call-center analytics over Whisper ASR transcripts in FastAPI and Docker microservices with MLflow tracking on Senseforth.ai, reducing AWS inference costs by 30% and fine-tuning AI4Bharat IndicTrans.',
+            'Engineered FastAPI LLM orchestration pipelines (LangChain, LlamaIndex, ChromaDB) for Retrieval-Augmented Generation (RAG) consultative sales workflows and trained a PyTorch and Transformers NER model reaching 92% accuracy on Flyfish.ai.',
+            'Deployed PyTorch call-center analytics over Whisper ASR transcripts in FastAPI and Docker microservices with MLflow tracking on Senseforth.ai, reducing AWS inference costs by 30% and fine-tuning AI4Bharat IndicTrans for multilingual enterprise clients.',
             'Integrated Python and PySpark distributed analytics pipelines inside an enterprise codebase with automated end-to-end verification on Streamflux.',
           ],
         },

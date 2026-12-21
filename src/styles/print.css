@@ -7,9 +7,9 @@
 }
 
 .ats-paper[data-density="compact"] {
-  font-size: 9.15pt;
-  line-height: 1.28;
-  --paper-sec-gap: 0.62rem;
+  font-size: 9.05pt;
+  line-height: 1.25;
+  --paper-sec-gap: 0.52rem;
 }
 
 .ats-paper[data-density="standard"] {
@@ -73,7 +73,7 @@
 
 @page {
   size: letter;
-  margin: 0.42in 0.48in;
+  margin: 0.38in 0.46in;
 }
 
 @media print {
