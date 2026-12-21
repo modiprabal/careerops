@@ -715,7 +715,7 @@ export function ResumeForm({
                               next[pIdx] = { ...proj, link: e.target.value };
                               onChangeResume({ projects: next });
                             }}
-                            placeholder="Link (optional)"
+                            placeholder="Link or [Label](https://...)"
                             className="studio-input"
                           />
                           <button
@@ -730,22 +730,49 @@ export function ResumeForm({
                           </button>
                         </div>
                       </div>
-                      {proj.bullets.map((b, bIdx) => (
-                        <textarea
-                          key={bIdx}
-                          rows={2}
-                          value={b}
-                          onChange={(e) => {
+                      <div className="space-y-2">
+                        {proj.bullets.map((b, bIdx) => (
+                          <div key={bIdx} className="flex items-start gap-1.5">
+                            <textarea
+                              rows={2}
+                              aria-label={`Project bullet ${bIdx + 1}`}
+                              value={b}
+                              onChange={(e) => {
+                                const next = [...resume.projects];
+                                const bullets = [...proj.bullets];
+                                bullets[bIdx] = e.target.value;
+                                next[pIdx] = { ...proj, bullets };
+                                onChangeResume({ projects: next });
+                              }}
+                              placeholder="Project outcome & architecture..."
+                              className="studio-input"
+                            />
+                            <button
+                              type="button"
+                              aria-label="Remove project bullet"
+                              onClick={() => {
+                                const next = [...resume.projects];
+                                next[pIdx] = { ...proj, bullets: proj.bullets.filter((_, i) => i !== bIdx) };
+                                onChangeResume({ projects: next });
+                              }}
+                              className="rounded-lg p-2 text-[var(--ink-tertiary)] hover:bg-[var(--status-err-tint)] hover:text-[var(--status-err)]"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                        <button
+                          type="button"
+                          onClick={() => {
                             const next = [...resume.projects];
-                            const bullets = [...proj.bullets];
-                            bullets[bIdx] = e.target.value;
-                            next[pIdx] = { ...proj, bullets };
+                            next[pIdx] = { ...proj, bullets: [...proj.bullets, ''] };
                             onChangeResume({ projects: next });
                           }}
-                          placeholder="Project outcome & architecture..."
-                          className="studio-input"
-                        />
-                      ))}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+                        >
+                          <Plus className="h-3.5 w-3.5" /> Add Project Bullet
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -777,13 +804,14 @@ export function ResumeForm({
                     <div className="flex gap-1.5">
                       <input
                         type="text"
+                        aria-label="Degree"
                         value={edu.degree}
                         onChange={(e) => {
                           const next = [...resume.education];
                           next[idx] = { ...edu, degree: e.target.value };
                           onChangeResume({ education: next });
                         }}
-                        placeholder="e.g., B.Tech, IIT Roorkee"
+                        placeholder="e.g., B.Tech in Metallurgical and Materials Engineering"
                         className="studio-input font-medium"
                       />
                       <button
@@ -795,30 +823,59 @@ export function ResumeForm({
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <input
                         type="text"
+                        aria-label="Institution"
                         value={edu.institution}
                         onChange={(e) => {
                           const next = [...resume.education];
                           next[idx] = { ...edu, institution: e.target.value };
                           onChangeResume({ education: next });
                         }}
-                        placeholder="e.g., IIT Roorkee"
+                        placeholder="e.g., Indian Institute of Technology (IIT) Roorkee"
                         className="studio-input"
                       />
                       <input
                         type="text"
+                        aria-label="Education location"
+                        value={edu.location}
+                        onChange={(e) => {
+                          const next = [...resume.education];
+                          next[idx] = { ...edu, location: e.target.value };
+                          onChangeResume({ education: next });
+                        }}
+                        placeholder="e.g., Roorkee, India"
+                        className="studio-input"
+                      />
+                      <input
+                        type="text"
+                        aria-label="Education dates"
                         value={edu.dates}
                         onChange={(e) => {
                           const next = [...resume.education];
                           next[idx] = { ...edu, dates: e.target.value };
                           onChangeResume({ education: next });
                         }}
-                        placeholder="07/2017 - 05/2021"
+                        placeholder="2017 - 2021"
                         className="studio-input"
                       />
                     </div>
+                    <input
+                      type="text"
+                      aria-label="Education CGPA or details"
+                      value={edu.details.join(' | ')}
+                      onChange={(e) => {
+                        const next = [...resume.education];
+                        const details = e.target.value
+                          ? e.target.value.split('|').map((s) => s.trim())
+                          : [];
+                        next[idx] = { ...edu, details };
+                        onChangeResume({ education: next });
+                      }}
+                      placeholder="CGPA / Honors (optional, e.g., CGPA: 8.03 / 10.0)"
+                      className="studio-input"
+                    />
                   </div>
                 ))}
               </div>

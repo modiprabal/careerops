@@ -1,5 +1,6 @@
 import type { CoverLetterData, ResumeData } from '../../domain/types';
-import { buildContactItems, packageOpenXmlZip } from './docxResume';
+import { buildResolvedContacts } from '../links';
+import { buildContactRunsXml, packageOpenXmlZip, type OpenXmlHyperlinkRel } from './docxResume';
 
 function escapeXml(value: string): string {
   return String(value)
@@ -15,6 +16,15 @@ export async function buildCoverLetterDocxBlob(
   resume: ResumeData
 ): Promise<Blob> {
   const paragraphs: string[] = [];
+  const hyperlinks: OpenXmlHyperlinkRel[] = [];
+
+  const registerLink = (target: string): string => {
+    const existing = hyperlinks.find((h) => h.target === target);
+    if (existing) return existing.id;
+    const id = `rIdLink${hyperlinks.length + 1}`;
+    hyperlinks.push({ id, target });
+    return id;
+  };
 
   const addPara = (text: string, spaceAfter = 160, bold = false, color = '27272A', size = '22') => {
     paragraphs.push(`<w:p>
@@ -35,17 +45,14 @@ export async function buildCoverLetterDocxBlob(
     </w:r>
   </w:p>`);
 
-  const contacts = buildContactItems(resume);
+  const contacts = buildResolvedContacts(resume);
   if (contacts.length > 0) {
     paragraphs.push(`<w:p>
       <w:pPr>
         <w:spacing w:before="0" w:after="220"/>
         <w:pBdr><w:bottom w:val="single" w:sz="6" w:space="6" w:color="184A59"/></w:pBdr>
       </w:pPr>
-      <w:r>
-        <w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/><w:color w:val="4B5563"/></w:rPr>
-        <w:t>${escapeXml(contacts.join('  |  '))}</w:t>
-      </w:r>
+      ${buildContactRunsXml(contacts, registerLink, '19')}
     </w:p>`);
   }
 
@@ -78,5 +85,5 @@ export async function buildCoverLetterDocxBlob(
     addPara(signLines[i], i === 0 ? 40 : 0, i > 0, '171614', '22');
   }
 
-  return packageOpenXmlZip(paragraphs, '22');
+  return packageOpenXmlZip(paragraphs, '22', hyperlinks);
 }

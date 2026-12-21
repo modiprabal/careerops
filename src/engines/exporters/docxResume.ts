@@ -1,6 +1,12 @@
 import type { CareerStreamId, ResumeData } from '../../domain/types';
 import { CAREER_PLAYBOOKS } from '../../domain/playbooks';
 import { formatDateRange } from '../date';
+import { buildResolvedContacts, resolveLinkField, type ResolvedLinkItem } from '../links';
+
+export interface OpenXmlHyperlinkRel {
+  id: string;
+  target: string;
+}
 
 function escapeXml(value: string): string {
   return String(value)
@@ -12,28 +18,58 @@ function escapeXml(value: string): string {
 }
 
 export function buildContactItems(resume: ResumeData): string[] {
-  return [
-    resume.location,
-    resume.phone,
-    resume.email,
-    resume.linkedin,
-    resume.github,
-    resume.portfolio,
-    resume.otherLink,
-  ]
-    .map((item) => (item ?? '').trim())
-    .filter(Boolean);
+  return buildResolvedContacts(resume).map((item) => item.label);
+}
+
+export function buildContactRunsXml(
+  items: ResolvedLinkItem[],
+  registerLink: (target: string) => string,
+  fontSizeHalfPt = '18'
+): string {
+  const runs: string[] = [];
+  items.forEach((item, idx) => {
+    if (idx > 0) {
+      runs.push(`<w:r>
+        <w:rPr><w:sz w:val="${fontSizeHalfPt}"/><w:szCs w:val="${fontSizeHalfPt}"/><w:color w:val="9CA3AF"/></w:rPr>
+        <w:t xml:space="preserve">  |  </w:t>
+      </w:r>`);
+    }
+    if (item.href) {
+      const relId = registerLink(item.href);
+      runs.push(`<w:hyperlink r:id="${relId}">
+        <w:r>
+          <w:rPr><w:sz w:val="${fontSizeHalfPt}"/><w:szCs w:val="${fontSizeHalfPt}"/><w:color w:val="184A59"/><w:u w:val="single"/></w:rPr>
+          <w:t>${escapeXml(item.label)}</w:t>
+        </w:r>
+      </w:hyperlink>`);
+    } else {
+      runs.push(`<w:r>
+        <w:rPr><w:sz w:val="${fontSizeHalfPt}"/><w:szCs w:val="${fontSizeHalfPt}"/><w:color w:val="4B5563"/></w:rPr>
+        <w:t>${escapeXml(item.label)}</w:t>
+      </w:r>`);
+    }
+  });
+  return runs.join('');
 }
 
 export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStreamId): Promise<Blob> {
   const playbook = CAREER_PLAYBOOKS[streamId];
   const paragraphs: string[] = [];
+  const hyperlinks: OpenXmlHyperlinkRel[] = [];
   const bodySize = resume.density === 'compact' ? '19' : resume.density === 'spacious' ? '22' : '21';
+
+  const registerLink = (target: string): string => {
+    const existing = hyperlinks.find((h) => h.target === target);
+    if (existing) return existing.id;
+    const id = `rIdLink${hyperlinks.length + 1}`;
+    hyperlinks.push({ id, target });
+    return id;
+  };
 
   const addSectionTitle = (title: string) => {
     paragraphs.push(`<w:p>
       <w:pPr>
-        <w:spacing w:before="150" w:after="55"/>
+        <w:spacing w:before="135" w:after="50"/>
         <w:pBdr>
           <w:bottom w:val="single" w:sz="8" w:space="4" w:color="184A59"/>
         </w:pBdr>
@@ -41,8 +77,8 @@ export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStrea
       <w:r>
         <w:rPr>
           <w:b/>
-          <w:sz w:val="22"/>
-          <w:szCs w:val="22"/>
+          <w:sz w:val="21"/>
+          <w:szCs w:val="21"/>
           <w:color w:val="152A45"/>
         </w:rPr>
         <w:t>${escapeXml(title.toUpperCase())}</w:t>
@@ -50,7 +86,7 @@ export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStrea
     </w:p>`);
   };
 
-  const addParagraph = (text: string, boldPrefix?: string, spaceAfter = 70) => {
+  const addParagraph = (text: string, boldPrefix?: string, spaceAfter = 60) => {
     const runs: string[] = [];
     if (boldPrefix) {
       runs.push(`<w:r>
@@ -72,11 +108,11 @@ export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStrea
   const addBullet = (text: string) => {
     paragraphs.push(`<w:p>
       <w:pPr>
-        <w:ind w:left="340" w:hanging="200"/>
-        <w:spacing w:before="15" w:after="45"/>
+        <w:ind w:left="320" w:hanging="180"/>
+        <w:spacing w:before="12" w:after="36"/>
       </w:pPr>
       <w:r>
-        <w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="19"/><w:szCs w:val="19"/><w:color w:val="184A59"/></w:rPr>
+        <w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="18"/><w:szCs w:val="18"/><w:color w:val="184A59"/></w:rPr>
         <w:t xml:space="preserve">&#8226;  </w:t>
       </w:r>
       <w:r>
@@ -88,44 +124,41 @@ export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStrea
 
   // Header
   paragraphs.push(`<w:p>
-    <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="36"/></w:pPr>
+    <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="32"/></w:pPr>
     <w:r>
-      <w:rPr><w:b/><w:sz w:val="38"/><w:szCs w:val="38"/><w:color w:val="152A45"/></w:rPr>
+      <w:rPr><w:b/><w:sz w:val="36"/><w:szCs w:val="36"/><w:color w:val="152A45"/></w:rPr>
       <w:t>${escapeXml(resume.name)}</w:t>
     </w:r>
   </w:p>`);
 
   if (resume.headline.trim()) {
     paragraphs.push(`<w:p>
-      <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="50"/></w:pPr>
+      <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="44"/></w:pPr>
       <w:r>
-        <w:rPr><w:b/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="184A59"/></w:rPr>
+        <w:rPr><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="184A59"/></w:rPr>
         <w:t>${escapeXml(resume.headline)}</w:t>
       </w:r>
     </w:p>`);
   }
 
-  const contactItems = buildContactItems(resume);
-  if (contactItems.length > 0) {
+  const resolvedContacts = buildResolvedContacts(resume);
+  if (resolvedContacts.length > 0) {
     paragraphs.push(`<w:p>
-      <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="140"/></w:pPr>
-      <w:r>
-        <w:rPr><w:sz w:val="18"/><w:szCs w:val="18"/><w:color w:val="4B5563"/></w:rPr>
-        <w:t>${escapeXml(contactItems.join('  |  '))}</w:t>
-      </w:r>
+      <w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="115"/></w:pPr>
+      ${buildContactRunsXml(resolvedContacts, registerLink, '18')}
     </w:p>`);
   }
 
   if (resume.summary.trim()) {
     addSectionTitle('PROFESSIONAL SUMMARY');
-    addParagraph(resume.summary, undefined, 90);
+    addParagraph(resume.summary, undefined, 80);
   }
 
   const nonEmptySkills = resume.skills.filter((s) => s.category.trim() || s.items.trim());
   if (nonEmptySkills.length > 0) {
     addSectionTitle('TECHNICAL SKILLS');
     for (const sk of nonEmptySkills) {
-      addParagraph(sk.items, sk.category ? `${sk.category}:` : undefined, 36);
+      addParagraph(sk.items, sk.category ? `${sk.category}:` : undefined, 32);
     }
   }
 
@@ -135,25 +168,31 @@ export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStrea
   if (nonEmptyExp.length > 0) {
     addSectionTitle('PROFESSIONAL EXPERIENCE');
     for (const exp of nonEmptyExp) {
+      const rightMeta = [exp.location, formatDateRange(exp.dates, resume.dateFormat)]
+        .filter(Boolean)
+        .join('  |  ');
       paragraphs.push(`<w:p>
-        <w:pPr><w:spacing w:before="75" w:after="16"/></w:pPr>
+        <w:pPr>
+          <w:tabs><w:tab w:val="right" w:pos="10800"/></w:tabs>
+          <w:spacing w:before="65" w:after="32"/>
+        </w:pPr>
         <w:r>
-          <w:rPr><w:b/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="152A45"/></w:rPr>
+          <w:rPr><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="152A45"/></w:rPr>
           <w:t>${escapeXml(exp.title)}</w:t>
         </w:r>
+        ${
+          exp.company
+            ? `<w:r><w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/><w:color w:val="6B7280"/></w:rPr><w:t xml:space="preserve">  |  </w:t></w:r>
+               <w:r><w:rPr><w:b/><w:sz w:val="19"/><w:szCs w:val="19"/><w:color w:val="184A59"/></w:rPr><w:t>${escapeXml(exp.company)}</w:t></w:r>`
+            : ''
+        }
+        ${
+          rightMeta
+            ? `<w:r><w:tab/></w:r>
+               <w:r><w:rPr><w:sz w:val="18"/><w:szCs w:val="18"/><w:color w:val="52525B"/></w:rPr><w:t>${escapeXml(rightMeta)}</w:t></w:r>`
+            : ''
+        }
       </w:p>`);
-      const meta = [exp.company, exp.location, formatDateRange(exp.dates, resume.dateFormat)]
-        .filter(Boolean)
-        .join(' | ');
-      if (meta) {
-        paragraphs.push(`<w:p>
-          <w:pPr><w:spacing w:before="0" w:after="50"/></w:pPr>
-          <w:r>
-            <w:rPr><w:i/><w:sz w:val="19"/><w:szCs w:val="19"/><w:color w:val="52525B"/></w:rPr>
-            <w:t>${escapeXml(meta)}</w:t>
-          </w:r>
-        </w:p>`);
-      }
       for (const b of exp.bullets.filter((x) => x.trim())) addBullet(b);
     }
   }
@@ -164,13 +203,42 @@ export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStrea
   if (nonEmptyProjects.length > 0) {
     addSectionTitle('KEY PROJECTS');
     for (const proj of nonEmptyProjects) {
-      const header = [proj.name, proj.subtitle, proj.link].filter(Boolean).join(' | ');
+      const resolvedLink = resolveLinkField(proj.link, 'project');
+      let linkXml = '';
+      if (resolvedLink) {
+        if (resolvedLink.href) {
+          const relId = registerLink(resolvedLink.href);
+          linkXml = `<w:r><w:tab/></w:r>
+            <w:hyperlink r:id="${relId}">
+              <w:r>
+                <w:rPr><w:sz w:val="18"/><w:szCs w:val="18"/><w:color w:val="184A59"/><w:u w:val="single"/></w:rPr>
+                <w:t>${escapeXml(resolvedLink.label)}</w:t>
+              </w:r>
+            </w:hyperlink>`;
+        } else {
+          linkXml = `<w:r><w:tab/></w:r>
+            <w:r>
+              <w:rPr><w:sz w:val="18"/><w:szCs w:val="18"/><w:color w:val="52525B"/></w:rPr>
+              <w:t>${escapeXml(resolvedLink.label)}</w:t>
+            </w:r>`;
+        }
+      }
       paragraphs.push(`<w:p>
-        <w:pPr><w:spacing w:before="65" w:after="35"/></w:pPr>
+        <w:pPr>
+          <w:tabs><w:tab w:val="right" w:pos="10800"/></w:tabs>
+          <w:spacing w:before="58" w:after="28"/>
+        </w:pPr>
         <w:r>
-          <w:rPr><w:b/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="152A45"/></w:rPr>
-          <w:t>${escapeXml(header)}</w:t>
+          <w:rPr><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="152A45"/></w:rPr>
+          <w:t>${escapeXml(proj.name)}</w:t>
         </w:r>
+        ${
+          proj.subtitle
+            ? `<w:r><w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/><w:color w:val="6B7280"/></w:rPr><w:t xml:space="preserve">  |  </w:t></w:r>
+               <w:r><w:rPr><w:sz w:val="19"/><w:szCs w:val="19"/><w:color w:val="3F3F46"/></w:rPr><w:t>${escapeXml(proj.subtitle)}</w:t></w:r>`
+            : ''
+        }
+        ${linkXml}
       </w:p>`);
       for (const b of proj.bullets.filter((x) => x.trim())) addBullet(b);
     }
@@ -180,26 +248,47 @@ export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStrea
   if (nonEmptyEdu.length > 0) {
     addSectionTitle('EDUCATION');
     for (const edu of nonEmptyEdu) {
-      paragraphs.push(`<w:p>
-        <w:pPr><w:spacing w:before="55" w:after="16"/></w:pPr>
-        <w:r>
-          <w:rPr><w:b/><w:sz w:val="21"/><w:szCs w:val="21"/><w:color w:val="152A45"/></w:rPr>
-          <w:t>${escapeXml(edu.degree)}</w:t>
-        </w:r>
-      </w:p>`);
-      const meta = [edu.institution, edu.location, formatDateRange(edu.dates, resume.dateFormat)]
+      const primaryHeading = edu.institution.trim() || edu.degree.trim();
+      const rightMeta = [edu.location, formatDateRange(edu.dates, resume.dateFormat)]
         .filter(Boolean)
-        .join(' | ');
-      if (meta) {
+        .join('  |  ');
+      paragraphs.push(`<w:p>
+        <w:pPr>
+          <w:tabs><w:tab w:val="right" w:pos="10800"/></w:tabs>
+          <w:spacing w:before="55" w:after="16"/>
+        </w:pPr>
+        <w:r>
+          <w:rPr><w:b/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="152A45"/></w:rPr>
+          <w:t>${escapeXml(primaryHeading)}</w:t>
+        </w:r>
+        ${
+          rightMeta
+            ? `<w:r><w:tab/></w:r>
+               <w:r><w:rPr><w:sz w:val="18"/><w:szCs w:val="18"/><w:color w:val="52525B"/></w:rPr><w:t>${escapeXml(rightMeta)}</w:t></w:r>`
+            : ''
+        }
+      </w:p>`);
+      const nonEmptyDetails = edu.details.map((x) => x.trim()).filter(Boolean);
+      const inlineDetails =
+        nonEmptyDetails.length > 0 &&
+        nonEmptyDetails.length <= 2 &&
+        nonEmptyDetails.every((d) => d.length <= 48);
+      const subLineParts = [
+        edu.institution.trim() && edu.degree.trim() ? edu.degree.trim() : '',
+        ...(inlineDetails ? nonEmptyDetails : []),
+      ].filter(Boolean);
+      if (subLineParts.length > 0) {
         paragraphs.push(`<w:p>
-          <w:pPr><w:spacing w:before="0" w:after="36"/></w:pPr>
+          <w:pPr><w:spacing w:before="0" w:after="32"/></w:pPr>
           <w:r>
-            <w:rPr><w:i/><w:sz w:val="19"/><w:szCs w:val="19"/><w:color w:val="52525B"/></w:rPr>
-            <w:t>${escapeXml(meta)}</w:t>
+            <w:rPr><w:sz w:val="${bodySize}"/><w:szCs w:val="${bodySize}"/><w:color w:val="27272A"/></w:rPr>
+            <w:t>${escapeXml(subLineParts.join('  |  '))}</w:t>
           </w:r>
         </w:p>`);
       }
-      for (const d of edu.details.filter((x) => x.trim())) addBullet(d);
+      if (!inlineDetails) {
+        for (const d of nonEmptyDetails) addBullet(d);
+      }
     }
   }
 
@@ -215,10 +304,14 @@ export async function buildAtsDocxBlob(resume: ResumeData, streamId: CareerStrea
     for (const cert of certs) addBullet(cert);
   }
 
-  return packageOpenXmlZip(paragraphs, bodySize);
+  return packageOpenXmlZip(paragraphs, bodySize, hyperlinks);
 }
 
-export async function packageOpenXmlZip(paragraphs: string[], defaultFontSizeHalfPt = '21'): Promise<Blob> {
+export async function packageOpenXmlZip(
+  paragraphs: string[],
+  defaultFontSizeHalfPt = '21',
+  hyperlinks: OpenXmlHyperlinkRel[] = []
+): Promise<Blob> {
   const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
@@ -232,9 +325,17 @@ export async function packageOpenXmlZip(paragraphs: string[], defaultFontSizeHal
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
 </Relationships>`;
 
+  const hyperlinkRelsXml = hyperlinks
+    .map(
+      (h) =>
+        `  <Relationship Id="${escapeXml(h.id)}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${escapeXml(h.target)}" TargetMode="External"/>`
+    )
+    .join('\n');
+
   const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+${hyperlinkRelsXml}
 </Relationships>`;
 
   const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -257,12 +358,12 @@ export async function packageOpenXmlZip(paragraphs: string[], defaultFontSizeHal
 </w:styles>`;
 
   const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
   <w:body>
     ${paragraphs.join('\n')}
     <w:sectPr>
       <w:pgSz w:w="12240" w:h="15840"/>
-      <w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="0" w:footer="0"/>
+      <w:pgMar w:top="620" w:right="700" w:bottom="620" w:left="700" w:header="0" w:footer="0"/>
     </w:sectPr>
   </w:body>
 </w:document>`;

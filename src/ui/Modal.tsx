@@ -73,7 +73,7 @@ export function Modal({
       ref={dialogRef}
       aria-labelledby={titleId}
       {...({ closedby: 'any' } as Record<string, string>)}
-      className={`m-auto w-[calc(100%-2rem)] ${maxWidthClass} rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0 text-[var(--ink-primary)] shadow-xl`}
+      className={`no-print m-auto w-[calc(100%-2rem)] ${maxWidthClass} rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0 text-[var(--ink-primary)] shadow-xl`}
     >
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-6 py-4">
         <h1 id={titleId} className="text-base font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">

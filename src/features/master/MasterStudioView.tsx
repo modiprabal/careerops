@@ -103,7 +103,7 @@ export function MasterStudioView() {
   };
 
   return (
-    <div className="grid h-full grid-cols-1 lg:grid-cols-12">
+    <div className="print-shell grid h-full grid-cols-1 lg:grid-cols-12">
       {/* Left Editor Pane */}
       <div className="no-print flex flex-col border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:col-span-5 lg:h-full lg:overflow-hidden lg:border-r lg:border-b-0">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-5 py-3">
@@ -164,7 +164,7 @@ export function MasterStudioView() {
       </div>
 
       {/* Right Live Paper Canvas */}
-      <div className="lg:col-span-7 lg:h-full lg:overflow-hidden">
+      <div className="print-shell lg:col-span-7 lg:h-full lg:overflow-hidden">
         <ResumePaperCanvas
           resume={profile.resume}
           streamId={profile.streamId}

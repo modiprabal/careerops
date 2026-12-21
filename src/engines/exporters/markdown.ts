@@ -1,22 +1,13 @@
 import type { CareerStreamId, CoverLetterData, ResumeData } from '../../domain/types';
 import { CAREER_PLAYBOOKS } from '../../domain/playbooks';
 import { formatDateRange } from '../date';
+import { buildResolvedContacts, resolveLinkField } from '../links';
 
 export function buildMarkdownResume(resume: ResumeData, streamId: CareerStreamId): string {
   const playbook = CAREER_PLAYBOOKS[streamId];
-  const linkify = (raw: string) =>
-    raw ? `[${raw}](${raw.startsWith('http') ? raw : `https://${raw}`})` : '';
 
-  const contact = [
-    resume.location,
-    resume.phone,
-    resume.email ? `[${resume.email}](mailto:${resume.email})` : '',
-    linkify(resume.linkedin),
-    linkify(resume.github),
-    linkify(resume.portfolio),
-    linkify(resume.otherLink),
-  ]
-    .filter(Boolean)
+  const contact = buildResolvedContacts(resume)
+    .map((item) => (item.href ? `[${item.label}](${item.href})` : item.label))
     .join(' | ');
 
   const lines: string[] = [`# ${resume.name}`];
@@ -54,7 +45,13 @@ export function buildMarkdownResume(resume: ResumeData, streamId: CareerStreamId
   if (projs.length > 0) {
     lines.push('\n---\n', '### KEY PROJECTS');
     for (const proj of projs) {
-      lines.push(`\n**${[proj.name, proj.subtitle, proj.link].filter(Boolean).join(' | ')}**`);
+      const resolvedLink = resolveLinkField(proj.link, 'project');
+      const mdLink = resolvedLink
+        ? resolvedLink.href
+          ? `[${resolvedLink.label}](${resolvedLink.href})`
+          : resolvedLink.label
+        : '';
+      lines.push(`\n**${[proj.name, proj.subtitle, mdLink].filter(Boolean).join(' | ')}**`);
       for (const b of proj.bullets.filter((x) => x.trim())) lines.push(`- ${b}`);
     }
   }

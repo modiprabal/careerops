@@ -7,6 +7,7 @@ import { generateOfflinePackage } from '../engines/tailor';
 import { buildAtsDocxBlob } from '../engines/exporters/docxResume';
 import { buildCoverLetterDocxBlob } from '../engines/exporters/docxCoverLetter';
 import { buildCoverLetterPlainText, buildMarkdownResume } from '../engines/exporters/markdown';
+import { buildResolvedContacts, resolveLinkField } from '../engines/links';
 import {
   AI_CHANNELS,
   buildApplicationPackagePrompt,
@@ -18,7 +19,8 @@ describe('2026 ATS Scorer & Stream Linter', () => {
   it('computes numeric readiness score and flags passive phrasing, bad dates, and unbacked skills', () => {
     const profile = createSampleProfile('software_ai');
     const cleanReport = auditResume(profile.resume, 'software_ai');
-    expect(cleanReport.score).toBeGreaterThanOrEqual(85);
+    expect(cleanReport.score).toBe(100);
+    expect(cleanReport.issues).toHaveLength(0);
 
     profile.resume.experience[0].dates = 'Summer 2024';
     profile.resume.experience[0].bullets.push('Responsible for maintaining old scripts.');
@@ -119,9 +121,13 @@ describe('Native OpenXML (.docx) & Markdown Exporters', () => {
     const resumeBlob = await buildAtsDocxBlob(sw.resume, 'software_ai');
     const resumeZip = await JSZip.loadAsync(await resumeBlob.arrayBuffer());
     const resumeXml = await resumeZip.file('word/document.xml')!.async('string');
+    const resumeRels = await resumeZip.file('word/_rels/document.xml.rels')!.async('string');
     expect(resumeXml).toContain('Prabal &amp; Co &lt;Test&gt;');
     expect(resumeXml).toContain('KEY PROJECTS');
     expect(resumeXml).toContain('EnclaveDrop');
+    expect(resumeXml).toContain('<w:hyperlink r:id="rIdLink');
+    expect(resumeRels).toContain('TargetMode="External"');
+    expect(resumeRels).toContain('https://github.com/modiprabal/enclavedrop');
 
     const analysis = analyzeJdOffline('Need Python and FastAPI.', 'AI Engineer', sw.resume, '', [], 'software_ai');
     const pkg = generateOfflinePackage(sw.resume, 'Veridian AI', 'AI Engineer', analysis, [], 'software_ai');
@@ -162,5 +168,41 @@ describe('Chatbot Bridge Prompts & Date Normalizer', () => {
     expect(parsed.ok).toBe(true);
 
     expect(formatDateRange('05/2025 - Present', 'Mon YYYY')).toBe('May 2025 - Present');
+  });
+});
+
+describe('Hyperlink Resolver for PDF, DOCX, and Markdown', () => {
+  it('resolves concise labels and valid hrefs for bare URLs, emails, and custom markdown anchors', () => {
+    expect(resolveLinkField('modiprabal@gmail.com', 'email')).toEqual({
+      label: 'modiprabal@gmail.com',
+      href: 'mailto:modiprabal@gmail.com',
+    });
+    expect(resolveLinkField('linkedin.com/in/modiprabal', 'linkedin')).toEqual({
+      label: 'LinkedIn',
+      href: 'https://linkedin.com/in/modiprabal',
+    });
+    expect(resolveLinkField('https://github.com/modiprabal/', 'github')).toEqual({
+      label: 'GitHub',
+      href: 'https://github.com/modiprabal/',
+    });
+    expect(resolveLinkField('[shaadiaangan.com](https://www.shaadiaangan.com)', 'project')).toEqual({
+      label: 'shaadiaangan.com',
+      href: 'https://www.shaadiaangan.com',
+    });
+    expect(resolveLinkField('Live App | shaadiaangan.com', 'project')).toEqual({
+      label: 'Live App',
+      href: 'https://shaadiaangan.com',
+    });
+
+    const sw = createSampleProfile('software_ai');
+    const contacts = buildResolvedContacts(sw.resume);
+    expect(contacts.map((c) => c.label)).toEqual([
+      'Bengaluru, India',
+      '+91-7355765828',
+      'modiprabal@gmail.com',
+      'LinkedIn',
+      'GitHub',
+      'Portfolio',
+    ]);
   });
 });
