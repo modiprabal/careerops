@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output & TypeScript cache
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Local private files
+_private/
+
+# Local AI agent skills & metadata
+.agents/
+.agent/
+.claude/
+skills-lock.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.local

@@ -1,0 +1,94 @@
+/* ATS-native Paper Canvas (Resume & Cover Letter) */
+.ats-paper {
+  font-family: Calibri, "Segoe UI", Arial, Helvetica, sans-serif;
+  color: #1f2428;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(23 22 20 / 0.06), 0 12px 30px -14px rgb(23 22 20 / 0.14);
+}
+
+.ats-paper[data-density="compact"] {
+  font-size: 9.2pt;
+  line-height: 1.28;
+  --paper-sec-gap: 0.65rem;
+}
+
+.ats-paper[data-density="standard"] {
+  font-size: 9.75pt;
+  line-height: 1.36;
+  --paper-sec-gap: 0.85rem;
+}
+
+.ats-paper[data-density="spacious"] {
+  font-size: 10.25pt;
+  line-height: 1.44;
+  --paper-sec-gap: 1.05rem;
+}
+
+.ats-paper .ats-section {
+  margin-bottom: var(--paper-sec-gap, 0.85rem);
+}
+
+.ats-paper .ats-name {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #152a45;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.ats-paper .ats-headline {
+  font-size: 10pt;
+  font-weight: 600;
+  color: #184a59;
+}
+
+.ats-paper .ats-section-title {
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: #152a45;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1.25px solid #184a59;
+  padding-bottom: 2px;
+  margin-bottom: 6px;
+}
+
+.diff-highlight {
+  background-color: #eaf5ef;
+  border-radius: 3px;
+  padding-inline: 3px;
+}
+
+@page {
+  size: letter;
+  margin: 0.5in;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .diff-highlight {
+    background-color: transparent !important;
+    padding-inline: 0 !important;
+  }
+}
