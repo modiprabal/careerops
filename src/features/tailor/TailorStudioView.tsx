@@ -304,7 +304,7 @@ export function TailorStudioView() {
     : [{ id: 'setup', label: 'New Application Package' }];
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="print-shell flex h-full flex-col">
       {/* Top Application Context Header */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 pt-3 pb-0">
         <div className="flex flex-wrap items-center gap-4">
@@ -365,7 +365,7 @@ export function TailorStudioView() {
       </div>
 
       {/* Active Surface Body */}
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="print-shell min-h-0 flex-1 overflow-y-auto">
         {surface === 'setup' && (
           <div className="mx-auto max-w-4xl space-y-6 p-5 sm:p-8">
             {/* Step 1: Job Details & JD */}
@@ -742,7 +742,7 @@ export function TailorStudioView() {
         )}
 
         {surface === 'resume' && activeApplication && (
-          <div className="grid h-full grid-cols-1 lg:grid-cols-12">
+          <div className="print-shell grid h-full grid-cols-1 lg:grid-cols-12">
             <div className="no-print flex flex-col border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:col-span-5 lg:h-full lg:overflow-hidden lg:border-r lg:border-b-0">
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--accent-tint)] px-5 py-2 text-xs text-[var(--accent)]">
                 <span className="inline-flex items-center gap-1.5 font-medium">
@@ -774,7 +774,7 @@ export function TailorStudioView() {
                 />
               </div>
             </div>
-            <div className="lg:col-span-7 lg:h-full lg:overflow-hidden">
+            <div className="print-shell lg:col-span-7 lg:h-full lg:overflow-hidden">
               <ResumePaperCanvas
                 resume={activeApplication.resume}
                 streamId={activeApplication.streamId}
@@ -792,7 +792,7 @@ export function TailorStudioView() {
         )}
 
         {surface === 'cover_letter' && activeApplication && (
-          <div className="h-full">
+          <div className="print-shell h-full">
             <CoverLetterCanvas
               letter={activeApplication.coverLetter}
               resume={activeApplication.resume}

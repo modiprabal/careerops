@@ -46,7 +46,7 @@ export default function App() {
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] lg:h-screen lg:flex-row lg:overflow-hidden">
+    <div className="print-shell flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] lg:h-screen lg:flex-row lg:overflow-hidden">
       {/* Left Architectural Navigation Rail */}
       <aside className="no-print flex shrink-0 flex-col justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-rail)] lg:w-[232px] lg:border-r lg:border-b-0">
         <div>
@@ -135,7 +135,7 @@ export default function App() {
       </aside>
 
       {/* Main Workspace Surface */}
-      <main className="min-w-0 flex-1 overflow-y-auto lg:overflow-hidden">
+      <main className="print-shell min-w-0 flex-1 overflow-y-auto lg:overflow-hidden">
         {route === 'master' && <MasterStudioView />}
         {route === 'tailor' && <TailorStudioView />}
         {route === 'tracker' && <JobTrackerView />}

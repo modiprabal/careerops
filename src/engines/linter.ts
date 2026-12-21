@@ -11,7 +11,7 @@ const PASSIVE_PREFIXES = [
 ];
 
 const METRIC_REGEX =
-  /(\d+%|\$\d+|₹\s?\d+|\d+\+|\d+x|\d+\s?(ms|s|sec|hrs|hours|days|weeks|k|m|b|l|cr|users|runs|batches|units|skids|records|accounts|documents|points|tables))/i;
+  /(\d+(?:\.\d+)?%|\$\d+|₹\s?\d+|\d+\+|\d+x|\b\d+(?:\.\d+)?\s?\/\s?\d+(?:\.\d+)?\b|\d+(?:\.\d+)?\s?(ms|s|sec|min|mins|hrs|hours|days|weeks|k|m|b|l|cr|mb|gb|tb|loc|users|runs|batches|units|skids|records|accounts|documents|points|tables|models|routes|screens|channels|episodes|vectors|classes|services|pipelines|workflows|campaigns|clients|portfolios|migrations|queries))/i;
 
 const STANDARD_DATE_REGEX =
   /((0?[1-9]|1[0-2])\/\d{4}|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|\d{4})\s*[-–]\s*(Present|Current|(0?[1-9]|1[0-2])\/\d{4}|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|\d{4})/i;
@@ -135,8 +135,21 @@ export function auditResume(resume: ResumeData, streamId: CareerStreamId): AtsAu
 
   const unbackedSkills: string[] = [];
   for (const rawSkill of listedSkills) {
+    const parenMatches = [...rawSkill.matchAll(/\(([^)]+)\)/g)]
+      .map((m) => m[1].trim().toLowerCase())
+      .filter((t) => t.length >= 3);
     const baseToken = rawSkill.replace(/\([^)]*\)/g, '').trim().toLowerCase();
-    if (baseToken.length >= 3 && !evidenceCorpus.includes(baseToken)) {
+    const slashParts = baseToken
+      .split(/\s*\/\s*/)
+      .map((p) => p.trim())
+      .filter((p) => p.length >= 2);
+
+    const backedByBase = baseToken.length >= 3 && evidenceCorpus.includes(baseToken);
+    const backedByParen = parenMatches.some((t) => evidenceCorpus.includes(t));
+    const backedBySlashParts =
+      slashParts.length > 1 && slashParts.every((p) => evidenceCorpus.includes(p));
+
+    if (baseToken.length >= 3 && !backedByBase && !backedByParen && !backedBySlashParts) {
       unbackedSkills.push(rawSkill);
     }
   }

@@ -274,40 +274,53 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
 
   const samples: Record<CareerStreamId, ResumeData> = {
     software_ai: {
-      ...baseDefaults,
+      dateFormat: 'Mon YYYY',
+      density: 'compact',
       name: 'Prabal Modi',
-      headline: 'Applied AI & Systems Engineer | Production LLMs, FastAPI & Distributed Systems',
+      headline: 'Data Scientist & Forward Deployed AI Engineer | Python, GenAI & LLM Systems',
       location: 'Bengaluru, India',
       phone: '+91-7355765828',
       email: 'modiprabal@gmail.com',
-      linkedin: 'linkedin.com/in/modiprabal',
-      github: 'github.com/modiprabal',
-      portfolio: 'modiprabal.github.io',
+      linkedin: 'https://www.linkedin.com/in/modiprabal',
+      github: 'https://github.com/modiprabal',
+      portfolio: 'https://modiprabal.github.io',
       otherLink: '',
       summary:
-        'Applied AI and Systems Engineer based in Bengaluru with 4+ years of production experience building LLM orchestration pipelines, Text-to-SQL systems on AWS Bedrock and Snowflake, PyTorch NLP microservices, and full-stack software products.',
+        'Data Scientist and Applied AI Engineer (IIT Roorkee, 4.5+ years across Visa, Sigmoid, and Fractal Analytics) building production LLM systems, Text-to-SQL agents, and PyTorch NLP microservices in Python and SQL, while shipping end-to-end products via spec-driven AI-assisted development.',
       skills: [
-        { id: 'sk-s1', category: 'Languages', items: 'Python, TypeScript, SQL, Scala, Shell Scripting' },
+        {
+          id: 'sk-s1',
+          category: 'Core Languages & Data',
+          items: 'Python, SQL, PySpark, PostgreSQL, Snowflake, Snowpark',
+        },
         {
           id: 'sk-s2',
-          category: 'AI / ML & LLM Frameworks',
-          items: 'PyTorch, Transformers, AWS Bedrock (Claude), Retrieval-Augmented Generation (RAG), LangChain, LlamaIndex, ChromaDB, Whisper ASR',
+          category: 'GenAI & LLM Engineering',
+          items:
+            'AWS Bedrock, Claude, Text-to-SQL, Retrieval-Augmented Generation (RAG), LangChain, LlamaIndex, ChromaDB, Agentic Workflows, Automated Evaluation',
         },
         {
           id: 'sk-s3',
-          category: 'Backend, Cloud & MLOps',
-          items: 'FastAPI, Next.js, Docker, AWS, Snowflake (Snowpark), PySpark, MLflow, CI/CD',
+          category: 'Machine Learning & NLP',
+          items: 'PyTorch, Transformers, NER, Whisper ASR, AI4Bharat IndicTrans, Fine-Tuning, Campaign Analytics',
+        },
+        {
+          id: 'sk-s4',
+          category: 'AI-Native Delivery & MLOps',
+          items:
+            'FastAPI, Docker, AWS, MLflow, Cloudflare Workers, Spec-Driven AI-Assisted Development',
         },
       ],
       experience: [
         {
           id: 'exp-s1',
-          title: 'Applied AI / Data Scientist',
+          title: 'Data Scientist',
           company: 'Visa',
           location: 'Bengaluru, India',
-          dates: '05/2025 - Present',
+          dates: 'May 2025 - Present',
           bullets: [
-            'Engineering and evaluating production applied AI and data science systems in Bengaluru with strict latency, reliability, and accuracy benchmarks.',
+            'Architecting internal AI tools and agentic workflows on frontier foundation models within Visa Consulting and Analytics (VCA), accelerating analytical delivery across consulting teams.',
+            'Delivering data-driven issuer client engagements, credit card campaign analytics, and portfolio optimization strategies across financial-institution portfolios in Python and SQL.',
           ],
         },
         {
@@ -315,10 +328,11 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
           title: 'Senior Data Scientist',
           company: 'Sigmoid',
           location: 'Bengaluru, India',
-          dates: '08/2024 - 05/2025',
+          dates: 'Aug 2024 - May 2025',
           bullets: [
-            'Architected a Claude 3.7 Text-to-SQL-to-text analytics system on AWS Bedrock across 9 interrelated Snowflake tables, paired with an automated ground-truth SQL benchmarking pipeline.',
-            'Built an end-to-end Next.js, FastAPI, and Snowpark AI dashboard enabling self-serve multi-step exploration, earning a Brilliant Beginner award nomination.',
+            'Architected a Claude 3.7 Text-to-SQL-to-text conversational framework on AWS Bedrock handling multi-turn joins across 9 interrelated Snowflake tables.',
+            'Engineered an automated evaluation pipeline benchmarking LLM-generated SQL queries against ground truth via dynamic schema-driven test generation.',
+            'Shipped a Next.js, FastAPI, and Snowpark AI analytics dashboard integrated with Claude 3.5 on AWS Bedrock, earning a Brilliant Beginner award nomination.',
           ],
         },
         {
@@ -326,48 +340,55 @@ export function createSampleProfile(streamId: CareerStreamId): MasterProfile {
           title: 'Data Scientist',
           company: 'Fractal Analytics',
           location: 'Bengaluru, India',
-          dates: '07/2021 - 07/2024',
+          dates: 'Jul 2021 - Jul 2024',
           bullets: [
-            'Engineered FastAPI LLM orchestration pipelines using LangChain, LlamaIndex, and ChromaDB for Retrieval-Augmented Generation (RAG) workflows alongside a PyTorch/Transformers NER model achieving 92% accuracy on Flyfish.ai.',
-            'Deployed PyTorch call-center NLP over Whisper ASR in FastAPI and Docker microservices on Senseforth.ai, cutting AWS infrastructure costs by 30% and fine-tuning AI4Bharat IndicTrans models.',
+            'Engineered FastAPI LLM orchestration pipelines (LangChain, LlamaIndex, ChromaDB) for Retrieval-Augmented Generation (RAG) sales workflows and trained a PyTorch and Transformers NER model reaching 92% accuracy on Flyfish.ai.',
+            'Deployed PyTorch call-center analytics over Whisper ASR transcripts in FastAPI and Docker microservices with MLflow tracking on Senseforth.ai, reducing AWS inference costs by 30% and fine-tuning AI4Bharat IndicTrans.',
+            'Integrated Python and PySpark distributed analytics pipelines inside an enterprise codebase with automated end-to-end verification on Streamflux.',
           ],
         },
       ],
       projects: [
         {
           id: 'proj-s1',
-          name: 'EnclaveDrop',
-          subtitle: 'Native Swift macOS Offline File Transfer',
-          link: 'github.com/modiprabal/enclavedrop',
+          name: 'Shaadi Aangan',
+          subtitle: 'B2B2C Multi-Tenant Wedding Planning SaaS',
+          link: '[shaadiaangan.com](https://www.shaadiaangan.com)',
           bullets: [
-            'Built a 1.1 MB zero-dependency native Swift macOS app for 100% offline bidirectional Mac-to-Android transfer using optical QR key exchange and RFC 8439 ChaCha20-Poly1305 AEAD.',
+            'Built and launched a production SaaS via spec-driven AI-assisted development spanning 122 Prisma and PostgreSQL models, 129 routes, 91 screens, WhatsApp RSVPs, and Role-Based Access Control (RBAC) across 5 isolated financial visibility classes.',
           ],
         },
         {
           id: 'proj-s2',
-          name: 'Quick Image Cropper',
-          subtitle: 'VS Code Marketplace Extension',
-          link: 'github.com/modiprabal/vscode-image-cropper',
+          name: 'AgentTuber',
+          subtitle: 'Autonomous Multi-Channel AI Media Pipeline',
+          link: '',
           bullets: [
-            'Published a single-file, zero-dependency VS Code extension for offline image cropping inside developer workspaces.',
+            'Engineered an automated Python, Remotion, and Cloudflare Workers control plane (D1, R2, 5-min Cron) rendering 36 episodes with ffprobe QA gates and zero-copy publishing across 5 channels.',
+          ],
+        },
+        {
+          id: 'proj-s3',
+          name: 'EnclaveDrop',
+          subtitle: 'Offline Encrypted Mac-to-Android File Transfer',
+          link: '[GitHub](https://github.com/modiprabal/enclavedrop)',
+          bullets: [
+            'Shipped a 1.1 MB zero-dependency macOS utility via spec-driven AI-assisted development for 100% offline LAN transfer using optical QR fragment key exchange and RFC 8439 ChaCha20-Poly1305 AEAD (25/25 security audit vectors passing).',
           ],
         },
       ],
       education: [
         {
           id: 'edu-s1',
-          degree: 'B.Tech',
+          degree: 'B.Tech in Metallurgical and Materials Engineering',
           institution: 'Indian Institute of Technology (IIT) Roorkee',
           location: 'Roorkee, India',
-          dates: '07/2017 - 05/2021',
+          dates: '2017 - 2021',
           details: ['CGPA: 8.03 / 10.0'],
         },
       ],
       publicationsOrPatents: [],
-      certifications: [
-        'Practical Multi AI Agents and Advanced Use Cases',
-        'NLP using PyTorch (Analytics Vidhya)',
-      ],
+      certifications: [],
     },
     biotech: {
       ...baseDefaults,

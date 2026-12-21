@@ -9,7 +9,8 @@ import type {
 } from '../../domain/types';
 import { generateCoverLetterOffline } from '../../engines/tailor';
 import { buildCoverLetterOnlyPrompt, parsePastedAiJson } from '../../engines/prompts';
-import { buildContactItems, triggerFileDownload } from '../../engines/exporters/docxResume';
+import { buildResolvedContacts } from '../../engines/links';
+import { triggerFileDownload } from '../../engines/exporters/docxResume';
 import { buildCoverLetterDocxBlob } from '../../engines/exporters/docxCoverLetter';
 import { buildCoverLetterPlainText, sanitizeFilename } from '../../engines/exporters/markdown';
 import { PromptBridgeCard } from '../../ui/PromptBridgeCard';
@@ -46,7 +47,7 @@ export function CoverLetterCanvas({
   const [aiOpen, setAiOpen] = useState(false);
   const [aiError, setAiError] = useState('');
 
-  const contacts = useMemo(() => buildContactItems(resume), [resume]);
+  const contacts = useMemo(() => buildResolvedContacts(resume), [resume]);
   const prompt = useMemo(
     () => buildCoverLetterOnlyPrompt(resume, company, roleTitle, jobDescription, letter.tone || 'technical'),
     [resume, company, roleTitle, jobDescription, letter.tone]
@@ -98,7 +99,7 @@ export function CoverLetterCanvas({
   };
 
   return (
-    <div className="grid h-full grid-cols-1 lg:grid-cols-12">
+    <div className="print-shell grid h-full grid-cols-1 lg:grid-cols-12">
       {/* Left Editor */}
       <div className="no-print overflow-y-auto border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5 lg:border-r lg:border-b-0">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -230,7 +231,7 @@ export function CoverLetterCanvas({
       </div>
 
       {/* Right Paper Preview */}
-      <div className="flex flex-col lg:col-span-7 lg:h-full lg:overflow-hidden">
+      <div className="print-shell flex flex-col lg:col-span-7 lg:h-full lg:overflow-hidden">
         <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-2.5">
           <span className="text-xs font-medium text-[var(--ink-secondary)]">
             {status || `Formal Single-Column Cover Letter (${company || 'Target Company'})`}
@@ -255,7 +256,7 @@ export function CoverLetterCanvas({
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 sm:p-7">
+        <div className="print-shell flex-1 overflow-y-auto p-5 sm:p-7">
           <article
             data-density="standard"
             className="print-only-container ats-paper mx-auto max-w-[8.2in] rounded-sm px-9 py-10 sm:px-12 sm:py-12"
@@ -263,7 +264,20 @@ export function CoverLetterCanvas({
             <header className="mb-6 border-b border-[#184a59] pb-3">
               <h2 className="ats-name">{resume.name || 'Candidate Name'}</h2>
               {contacts.length > 0 && (
-                <p className="mt-1 text-[9pt] text-[#4b5563]">{contacts.join('  |  ')}</p>
+                <p className="mt-1 flex flex-wrap items-center gap-y-0.5 text-[9pt] text-[#4b5563]">
+                  {contacts.map((item, idx) => (
+                    <span key={`${item.label}-${idx}`} className="inline-flex items-center">
+                      {idx > 0 && <span className="mx-1.5 text-[#9ca3af]">|</span>}
+                      {item.href ? (
+                        <a href={item.href} target="_blank" rel="noreferrer" className="ats-link">
+                          {item.label}
+                        </a>
+                      ) : (
+                        <span>{item.label}</span>
+                      )}
+                    </span>
+                  ))}
+                </p>
               )}
             </header>
 

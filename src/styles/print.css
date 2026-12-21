@@ -7,15 +7,15 @@
 }
 
 .ats-paper[data-density="compact"] {
-  font-size: 9.2pt;
+  font-size: 9.15pt;
   line-height: 1.28;
-  --paper-sec-gap: 0.65rem;
+  --paper-sec-gap: 0.62rem;
 }
 
 .ats-paper[data-density="standard"] {
-  font-size: 9.75pt;
-  line-height: 1.36;
-  --paper-sec-gap: 0.85rem;
+  font-size: 9.7pt;
+  line-height: 1.35;
+  --paper-sec-gap: 0.82rem;
 }
 
 .ats-paper[data-density="spacious"] {
@@ -25,11 +25,11 @@
 }
 
 .ats-paper .ats-section {
-  margin-bottom: var(--paper-sec-gap, 0.85rem);
+  margin-bottom: var(--paper-sec-gap, 0.82rem);
 }
 
 .ats-paper .ats-name {
-  font-size: 18pt;
+  font-size: 17.5pt;
   font-weight: 700;
   color: #152a45;
   letter-spacing: 0.02em;
@@ -37,20 +37,32 @@
 }
 
 .ats-paper .ats-headline {
-  font-size: 10pt;
+  font-size: 9.8pt;
   font-weight: 600;
   color: #184a59;
 }
 
+.ats-paper .ats-link {
+  color: #184a59;
+  text-decoration: underline;
+  text-decoration-color: rgb(24 74 89 / 0.45);
+  text-underline-offset: 2px;
+}
+
+.ats-paper .ats-link:hover {
+  color: #152a45;
+  text-decoration-color: #152a45;
+}
+
 .ats-paper .ats-section-title {
-  font-size: 9.8pt;
+  font-size: 9.6pt;
   font-weight: 700;
   color: #152a45;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   border-bottom: 1.25px solid #184a59;
   padding-bottom: 2px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .diff-highlight {
@@ -61,7 +73,7 @@
 
 @page {
   size: letter;
-  margin: 0.5in;
+  margin: 0.42in 0.48in;
 }
 
 @media print {
@@ -70,10 +82,25 @@
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
-  .no-print {
+  .no-print,
+  dialog {
     display: none !important;
+  }
+
+  .print-shell {
+    display: block !important;
+    background: #ffffff !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
   }
 
   .print-only-container {
