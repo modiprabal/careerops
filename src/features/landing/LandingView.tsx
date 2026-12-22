@@ -41,11 +41,11 @@ export function LandingView() {
           <div className="flex items-center gap-3">
             <img
               src="logo.png"
-              alt="Resume Modifier logo"
+              alt="CareerOps logo"
               className="h-8 w-8 rounded-lg border border-[var(--border-subtle)] object-cover"
             />
             <span className="text-sm font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
-              Resume Modifier
+              CareerOps
             </span>
           </div>
 
@@ -241,7 +241,7 @@ export function LandingView() {
 
       <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-rail)] py-6">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 text-xs text-[var(--ink-secondary)] sm:px-8">
-          <span>Resume Modifier. Offline-first Career Studio; your vault stays in your browser.</span>
+          <span>CareerOps. Local-first resume creation, job tracking, and full job application CRM; your vault stays in your browser.</span>
           <button
             type="button"
             onClick={() => setRoute('master')}

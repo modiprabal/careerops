@@ -1,7 +1,7 @@
-# Resume Modifier - Product Truth (v2)
+# CareerOps - Product Truth (v2)
 
 ## What It Is
-Resume Modifier is a local-first, offline-capable **Career Application Studio & Job CRM**. It helps engineers, scientists, and product builders maintain one verified Master Resume, generate honest, ATS-native Application Packages (Tailored Resume + Cover Letter + Outreach & Interview Brief) using their existing free AI chatbot (Gemini, Claude, ChatGPT) or optional 1-click API key, and track every application in an offline Kanban and Table pipeline.
+CareerOps is a local-first, offline-capable **resume creation, job tracking, and full job application CRM**. It helps engineers, scientists, and product builders maintain one verified Master Resume, generate honest, ATS-native Application Packages (Tailored Resume + Cover Letter + Outreach & Interview Brief) using their existing free AI chatbot (Gemini, Claude, ChatGPT) or optional 1-click API key, and track every application in an offline Kanban and Table pipeline.
 
 ## Core Pillars
 1. **Master Resume & Offline Vault:** Single source of truth with Career Stream Playbooks (Biotech & Pharma, Hardware & Silicon, Software & AI, Product & Strategy, Custom), custom skill categories, flexible date formatting, paper density controls, named Version Checkpoints, and portable `.json` Vault backup/restore in IndexedDB.

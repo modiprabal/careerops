@@ -1,6 +1,6 @@
-# Resume Modifier
+# CareerOps
 
-A local-first, privacy-respecting **Career Application Studio & Job Tracker** for tailoring honest, ATS-native resumes, cover letters, and outreach briefs.
+A local-first **resume creation, job tracking, and full job application CRM** for building honest, ATS-native resumes, cover letters, and outreach briefs.
 
 Built around a **Chatbot-First (Free)** workflow: copy one structured prompt into **Gemini, Claude, or ChatGPT**, paste the JSON reply back, and export clean single-column `.docx` and PDF files with zero API fees, zero accounts, and zero cloud lock-in. Prefer 1-click automation? Plug in your own Gemini, OpenAI, or Anthropic API key anytime.
 

@@ -48,6 +48,7 @@ interface ResumeModifierDBv2 extends DBSchema {
   };
 }
 
+// Preserved from the original Resume Modifier name so existing browser vaults stay intact.
 const DB_NAME = 'resume-modifier-db';
 const DB_VERSION = 2;
 const SETTINGS_KEY = 'resume-modifier-llm-settings-v1';
