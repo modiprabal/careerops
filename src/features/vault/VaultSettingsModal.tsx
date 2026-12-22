@@ -63,7 +63,7 @@ export function VaultSettingsModal() {
     const json = await exportOfflineVaultJson();
     triggerFileDownload(
       new Blob([json], { type: 'application/json' }),
-      `resume-modifier-vault-${new Date().toISOString().slice(0, 10)}.json`
+      `careerops-vault-${new Date().toISOString().slice(0, 10)}.json`
     );
     setStatusMsg('Exported complete Offline Vault (.json).');
   };

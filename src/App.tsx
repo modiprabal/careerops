@@ -59,12 +59,12 @@ export default function App() {
             >
               <img
                 src="logo.png"
-                alt="Resume Modifier logo"
+                alt="CareerOps logo"
                 className="h-7 w-7 rounded-md border border-[var(--border-subtle)] object-cover"
               />
               <div>
                 <h1 className="text-sm font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
-                  Resume Modifier
+                  CareerOps
                 </h1>
                 <p className="text-[11px] text-[var(--ink-secondary)]">{playbook.shortName}</p>
               </div>

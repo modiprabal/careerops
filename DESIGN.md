@@ -1,4 +1,4 @@
-# Resume Modifier - Design System (DESIGN.md v2)
+# CareerOps - Design System (DESIGN.md v2)
 
 ## Visual World & Spatial Thesis
 - **World:** Architectural Paper Studio. Inspired by precision drafting desks: warm stone canvas, quiet brushed-linen navigation rail, hairline structural dividers, deep slate-teal ink accents, and crisp white paper sheets that carry the only soft elevation in the workspace.
